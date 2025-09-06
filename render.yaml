@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: supabase-proxy
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false  # You'll set this in Render dashboard
+    healthCheckPath: /health
